@@ -1,172 +1,309 @@
-html, body {
 
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
     display: flex;
     flex-direction: column;
-
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-      background: linear-gradient(to bottom, #4CAF50, #8BC34A);
-        padding: 0;
-      background-size: cover;
-          height: 100%;
-    margin: 0;
+    background: linear-gradient(to bottom, #4CAF50, #8BC34A);
+    background-size: cover;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
+
+/* HEADER */
 
 header {
     background-color: #f8f8f8;
-    padding: 10px 20px;
+    padding: 10px 30px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
     z-index: 1000;
+
     display: flex;
     align-items: center;
+    justify-content: flex-end;
 }
 
-header li{
+header ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+header li {
     display: inline;
-    margin: 20px;
-    font-size: 20px;
+    font-size: 18px;
     cursor: pointer;
 }
 
-header ul{
-    margin-left: 70rem;
-}
-
-
-li a{
+li a {
     text-decoration: none;
     color: rgb(70, 70, 70);
     font-family: Arial, Helvetica, sans-serif;
     padding: 5px;
-
 }
 
-header a:hover{
+header a:hover {
     color: rgb(105, 212, 16);
-
 }
+
+/* CARROSSEL */
 
 .carrossel {
-    width: 100%;          /* ocupa toda a largura da tela */
-    max-width: 1320px;    /* opcional: limita a largura máxima */
-    margin: 0 auto;       /* centraliza horizontalmente */
-    position: relative;   /* mantém os botões posicionáveis */
-    overflow: hidden;     /* esconde partes da imagem que saem da div */
-    height: 400px;        /* define altura fixa ou proporcional que você quiser */
-    margin-top: 8rem;
+    width: 90%;
+    max-width: 1320px;
+    height: 400px;
+
+    margin: 0 auto;
+    margin-top: 120px;
+
+    position: relative;
+    overflow: hidden;
+
     border-radius: 5px;
     box-shadow: 0 4px 10px rgba(133, 233, 83, 0.945);
 }
 
 .carrossel img {
-    width: 100%;          /* faz a imagem ocupar toda a largura da div */
-    height: 100%;         /* faz a imagem ocupar toda a altura da div */
-    object-fit: cover;    /* mantém a proporção da imagem e cobre toda a área */
-    transition: opacity 0.5s ease-in-out; 
-     z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease-in-out;
+    z-index: 1;
 }
 
+/* BOTÕES DO CARROSSEL */
 
 .move1 {
-    position: relative; /* pai relativo para os botões ficarem sobre a imagem */
-    width: 100%;
-    max-width: 1320px;  /* opcional: limitar largura do carrossel */
+    position: relative;
+    width: 90%;
+    max-width: 1320px;
     margin: 0 auto;
 }
 
 #button1, #button2 {
     position: absolute;
-    top: 50%;            /* centraliza verticalmente na div pai */
-    transform: translateY(-50%); /* ajusta exatamente no meio */
+    top: 50%;
+    transform: translateY(-50%);
+
     background: transparent;
     border: none;
     font-size: 2.5rem;
     font-weight: bold;
+
     cursor: pointer;
     color: white;
     text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+
     padding: 0;
     outline: none;
-     z-index: 10;
+    z-index: 10;
 }
 
 #button1 {
-    left: 2rem;
-    margin-top: 5rem;
+    left: 20px;
 }
 
 #button2 {
-    right: 10px; /* distância da borda direita */
-    margin-top: 5rem;
+    right: 20px;
 }
 
 #button1:hover, #button2:hover {
     color: #FFD700;
 }
 
+/* CONTAINER DOS CARDS */
 
-
-.container{ position: absolute;
+.container {
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 100vh;
+    align-items: stretch;
+    flex-wrap: wrap;
+
+    width: 90%;
+    max-width: 1200px;
+
     gap: 20px;
-    margin-top: 25rem;
-    margin-left: 20rem;
+    margin: 50px auto;
+    position: relative;
 }
 
-.um{
+/* CARDS */
+
+.um, .dois, .tres, .quatro {
     background-color: rgb(19, 170, 32);
-    margin-left: 1rem;
-    padding: 1rem;
+
+    flex: 1 1 220px;
+    min-width: 0;
+
+    padding: 1.5rem;
     border-radius: 10px;
-        box-shadow: 0 4px 10px rgba(133, 233, 83, 0.945);
+
+    box-shadow: 0 4px 10px rgba(133, 233, 83, 0.945);
+
+    text-align: center;
 }
 
-.dois{
-    background-color: rgb(19, 170, 32);
-    margin-left: 1rem;
-    padding: 1rem;
-    border-radius: 10px;
-        box-shadow: 0 4px 10px rgba(133, 233, 83, 0.945);
-}
-
-.tres{
-    background-color: rgb(19, 170, 32);
-    margin-left: 1rem;
-    padding: 1rem;
-    border-radius: 10px;
-        box-shadow: 0 4px 10px rgba(133, 233, 83, 0.945);
-}
-
-.quatro{
-    background-color: rgb(19, 170, 32);
-    margin-left: 1rem;
-    padding: 1rem;
-    border-radius: 10px;
-        box-shadow: 0 4px 10px rgba(133, 233, 83, 0.945);
-}
+/* FOOTER */
 
 footer {
     color: rgb(0, 0, 0);
     text-align: center;
-    padding: 10px;
+    padding: 15px;
     width: 100%;
-    position: relative;  
-    margin-top: 620px; 
+
+    margin-top: auto;
+
     background-color: #ffffff;
 }
+
 footer p {
-    margin: 5px 0; /* Espaçamento entre os parágrafos */
+    margin: 5px 0;
 }
 
-
-footer a{
+footer a {
     text-decoration: none;
     color: rgb(70, 70, 70);
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 12px 20px;
+    }
+
+    header ul {
+        gap: 15px;
+    }
+
+    header li {
+        font-size: 16px;
+    }
+
+    .carrossel {
+        height: 320px;
+        margin-top: 100px;
+    }
+
+    .container {
+        width: 90%;
+        gap: 15px;
+    }
+
+    .um, .dois, .tres, .quatro {
+        flex: 1 1 40%;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 12px 5px;
+        justify-content: center;
+    }
+
+    header ul {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    header li {
+        font-size: 13px;
+    }
+
+    li a {
+        padding: 3px;
+    }
+
+    /* CARROSSEL */
+
+    .carrossel {
+        width: 94%;
+        height: 220px;
+        margin-top: 85px;
+    }
+
+    .move1 {
+        width: 94%;
+    }
+
+    #button1, #button2 {
+        font-size: 1.8rem;
+    }
+
+    #button1 {
+        left: 10px;
+    }
+
+    #button2 {
+        right: 10px;
+    }
+
+    /* CARDS */
+
+    .container {
+        width: 90%;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        margin: 30px auto;
+    }
+
+    .um, .dois, .tres, .quatro {
+        width: 100%;
+        flex: none;
+        padding: 1.5rem;
+    }
+
+    /* FOOTER */
+
+    footer {
+        padding: 15px 10px;
+    }
+
+    footer p {
+        font-size: 13px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 380px) {
+
+    header li {
+        font-size: 11px;
+    }
+
+    header ul {
+        gap: 6px;
+    }
+
+    .carrossel {
+        height: 180px;
+    }
+
+    #button1, #button2 {
+        font-size: 1.5rem;
+    }
 }
